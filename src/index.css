@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Paleta autoral: Carbono Obsidiana + Framboesa Atlético (alto contraste OLED) */
+  --color-canvas: #0a0b0d;
+  --color-surface: #131519;
+  --color-surface-raised: #1c1f25;
+  --color-ink: #f4f4f1;
+  --color-ink-muted: #8b919c;
+
+  --color-brand-50: oklch(0.97 0.02 350);
+  --color-brand-100: oklch(0.92 0.05 350);
+  --color-brand-200: oklch(0.84 0.11 350);
+  --color-brand-300: oklch(0.76 0.16 350);
+  --color-brand-400: oklch(0.69 0.2 350);
+  --color-brand-500: oklch(0.61 0.21 350);
+  --color-brand-600: oklch(0.52 0.2 350);
+  --color-brand-700: oklch(0.44 0.17 350);
+
+  /* Semântica dedicada: sucesso (série concluída) e alerta (PR/progressão) */
+  --color-done-400: oklch(0.75 0.16 154);
+  --color-done-500: oklch(0.67 0.17 154);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    padding-top: env(safe-area-inset-top);
+  }
+
+  /* Evita auto-zoom no Safari iOS */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.mb-safe-nav {
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+}
+
+/* Micro-interações táteis com curvas spring naturais */
+@keyframes viewIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pillUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes setPop {
+  0% {
+    transform: scale(0.84);
+  }
+  55% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes rowFlash {
+  0% {
+    background-color: oklch(0.67 0.17 154 / 0.28);
+  }
+  100% {
+    background-color: oklch(0.67 0.17 154 / 0.08);
+  }
+}
+
+.animate-view-in {
+  animation: viewIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-sheet-in {
+  animation: sheetIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pill-up {
+  animation: pillUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-set-pop {
+  animation: setPop 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-row-flash {
+  animation: rowFlash 500ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-view-in,
+  .animate-sheet-in,
+  .animate-pill-up,
+  .animate-set-pop,
+  .animate-row-flash {
+    animation: none;
+  }
+}
